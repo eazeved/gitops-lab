@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: api
+  description: API do lab
+  annotations:
+    github.com/project-slug: SEU_USUARIO/gitops-lab
+    argocd/app-name: api-dev
+spec:
+  type: service
+  lifecycle: experimental
+  owner: platform-team

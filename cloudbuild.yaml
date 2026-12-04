@@ -1,0 +1,17 @@
+substitutions:
+  _IMAGE: ""
+  _TAG: "dev"
+steps:
+  - name: golang:1.23
+    id: test
+    entrypoint: go
+    args: ["test", "./..."]
+  - name: gcr.io/cloud-builders/docker
+    id: build
+    args: ["build", "-t", "${_IMAGE}:${_TAG}", "."]
+  - name: gcr.io/cloud-builders/docker
+    id: push
+    args: ["push", "${_IMAGE}:${_TAG}"]
+images: ["${_IMAGE}:${_TAG}"]
+options:
+  logging: CLOUD_LOGGING_ONLY

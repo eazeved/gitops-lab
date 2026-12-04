@@ -1,0 +1,11 @@
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: GMP
+        type: prometheus
+        url: http://frontend.monitoring.svc:9090
+        isDefault: true
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { cpu: 250m, memory: 256Mi }

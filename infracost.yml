@@ -1,0 +1,5 @@
+version: 0.1
+projects:
+  - path: terraform/envs/dev
+    name: lab-dev
+    usage_file: infracost-usage.yml

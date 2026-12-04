@@ -1,0 +1,19 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata: { name: restrict-image-registry }
+spec:
+  validationFailureAction: Audit
+  background: true
+  rules:
+    - name: only-our-registry
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaces: [dev, prod]
+      validate:
+        message: "Apenas imagens do Artifact Registry do projeto."
+        pattern:
+          spec:
+            containers:
+              - image: "REGION_PLACEHOLDER-docker.pkg.dev/PROJECT_ID/*"

@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: api
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - env: dev
+            replicas: "2"
+          - env: prod
+            replicas: "3"
+  template:
+    metadata:
+      name: "api-{{env}}"
+    spec:
+      project: default
+      source:
+        repoURL: REPO_URL
+        targetRevision: main
+        path: charts/api
+        helm:
+          parameters:
+            - name: replicaCount
+              value: "{{replicas}}"
+            - name: env.VERSION
+              value: "{{env}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{env}}"
+      syncPolicy:
+        automated: { prune: true, selfHeal: true }
+        syncOptions: ["CreateNamespace=true"]

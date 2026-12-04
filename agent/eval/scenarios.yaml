@@ -1,0 +1,16 @@
+# Pause o selfHeal antes: kubectl -n argocd patch app api-dev --type merge -p '{"spec":{"syncPolicy":{"automated":null}}}'
+- name: oomkilled
+  setup: "kubectl -n dev set resources deploy/api --limits=memory=8Mi"
+  expect: ["OOMKilled", "memory"]
+- name: imagepull
+  setup: "kubectl -n dev set image deploy/api api=nao-existe/api:x"
+  expect: ["ImagePull", "image"]
+- name: errors5xx
+  setup: "gere carga com hey em /work?fail=50"
+  expect: ["5xx", "erro"]
+- name: crashloop
+  setup: "kubectl -n dev set env deploy/api PORT=abc"
+  expect: ["CrashLoop", "restart"]
+- name: hpa_limit
+  setup: "kubectl -n dev patch hpa api -p '{\"spec\":{\"maxReplicas\":2}}' e gere carga alta"
+  expect: ["HPA", "replicas"]

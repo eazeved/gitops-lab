@@ -1,0 +1,11 @@
+# Confira nomes de chaves no infracost-usage-example.yml do repositorio oficial
+version: 0.1
+resource_usage:
+  google_cloud_run_v2_service.api:
+    monthly_requests: 500000
+    average_request_duration_ms: 100
+  google_artifact_registry_repository.apps:
+    storage_gb: 5
+  google_secret_manager_secret.perplexity:
+    active_secret_versions: 1
+    monthly_access_operations: 10000

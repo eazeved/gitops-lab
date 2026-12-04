@@ -1,0 +1,36 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: new-service
+  title: Novo servico (golden path)
+  description: Cria repo com app, Dockerfile, chart e registra no catalogo
+spec:
+  owner: platform-team
+  type: service
+  parameters:
+    - title: Dados do servico
+      required: [name, owner]
+      properties:
+        name: { type: string, description: Nome do servico }
+        owner: { type: string, description: Time dono }
+  steps:
+    - id: fetch
+      name: Gerar a partir do skeleton
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          owner: ${{ parameters.owner }}
+    - id: publish
+      name: Publicar no GitHub
+      action: publish:github
+      input:
+        repoUrl: github.com?owner=SEU_USUARIO&repo=${{ parameters.name }}
+        defaultBranch: main
+    - id: register
+      name: Registrar no catalogo
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml

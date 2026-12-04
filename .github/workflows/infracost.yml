@@ -1,0 +1,19 @@
+name: infracost
+on:
+  pull_request:
+    paths: ["terraform/**", "infracost-usage.yml"]
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pull-requests: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: infracost/actions/setup@v3
+        with: { api-key: "${{ secrets.INFRACOST_API_KEY }}" }
+      - name: Breakdown (HCL, sem credenciais de nuvem)
+        run: infracost breakdown --config-file=infracost.yml --format=json --out-file=/tmp/cost.json
+      - name: Gate de orcamento
+        run: |
+          T=$(jq -r '.totalMonthlyCost // "0"' /tmp/cost.json)
+          echo "Custo mensal estimado: $T USD"
+          awk -v t="$T" 'BEGIN{exit !(t+0 > 150)}' && { echo "Acima do teto"; exit 1; } || true

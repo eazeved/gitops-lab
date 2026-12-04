@@ -1,0 +1,35 @@
+# ATENCAO: confira a tag da imagem na doc "Managed Service for Prometheus > Grafana".
+# O frontend tambem precisa de permissao de leitura de metricas (Workload Identity) - ajuste se necessario.
+apiVersion: v1
+kind: Namespace
+metadata: { name: monitoring }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: prom-frontend, namespace: monitoring }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: frontend, namespace: monitoring }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: frontend } }
+  template:
+    metadata: { labels: { app: frontend } }
+    spec:
+      serviceAccountName: prom-frontend
+      containers:
+        - name: frontend
+          image: gke.gcr.io/prometheus-engine/frontend:v0.15.3-gke.0
+          args: ["--web.listen-address=:9090", "--query.project-id=PROJECT_ID"]
+          ports: [{ containerPort: 9090 }]
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 250m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: frontend, namespace: monitoring }
+spec:
+  selector: { app: frontend }
+  ports: [{ port: 9090, targetPort: 9090 }]

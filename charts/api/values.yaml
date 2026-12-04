@@ -1,0 +1,20 @@
+replicaCount: 2
+image:
+  repository: REGION_PLACEHOLDER-docker.pkg.dev/PROJECT_ID/apps/api
+  tag: "initial"
+service:
+  port: 80
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { cpu: 250m, memory: 256Mi }
+hpa:
+  enabled: true
+  min: 2
+  max: 6
+  cpu: 70
+pdb:
+  minAvailable: 1
+podMonitoring:
+  enabled: true
+env:
+  VERSION: "v1"
