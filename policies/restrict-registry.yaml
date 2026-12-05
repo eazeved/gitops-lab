@@ -16,4 +16,4 @@ spec:
         pattern:
           spec:
             containers:
-              - image: "REGION_PLACEHOLDER-docker.pkg.dev/PROJECT_ID/*"
+              - image: "southamerica-east1-docker.pkg.dev/lab-devops-eazevedo/*"

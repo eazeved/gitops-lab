@@ -1,6 +1,6 @@
 replicaCount: 2
 image:
-  repository: REGION_PLACEHOLDER-docker.pkg.dev/PROJECT_ID/apps/api
+  repository: southamerica-east1-docker.pkg.dev/lab-devops-eazevedo/apps/api
   tag: "initial"
 service:
   port: 80
