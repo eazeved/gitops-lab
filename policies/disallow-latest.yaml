@@ -3,7 +3,7 @@ kind: ValidatingPolicy
 metadata:
   name: disallow-latest-tag
 spec:
-  validationActions: [Warn, Audit]
+  validationActions: [Deny]
   matchConstraints:
     namespaceSelector:
       matchExpressions:

@@ -3,7 +3,7 @@ kind: ValidatingPolicy
 metadata:
   name: restrict-image-registry
 spec:
-  validationActions: [Warn, Audit]
+  validationActions: [Deny]
   matchConstraints:
     namespaceSelector:
       matchExpressions:

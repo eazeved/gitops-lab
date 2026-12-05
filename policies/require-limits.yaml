@@ -3,7 +3,7 @@ kind: ValidatingPolicy
 metadata:
   name: require-limits
 spec:
-  validationActions: [Warn, Audit]   # troque para [Deny] para bloquear
+  validationActions: [Deny]   # troque para [Deny] para bloquear
   matchConstraints:
     namespaceSelector:
       matchExpressions:
