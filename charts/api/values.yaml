@@ -1,7 +1,7 @@
 replicaCount: 2
 image:
   repository: southamerica-east1-docker.pkg.dev/lab-devops-eazevedo/apps/api
-  tag: "initial"
+  tag: "4c6d1cd-1796433761"
 service:
   port: 80
 resources:
