@@ -1,22 +1,23 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
-metadata: { name: require-limits }
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-limits
 spec:
-  validationFailureAction: Audit
-  background: true
-  rules:
-    - name: limits
-      match:
-        any:
-          - resources:
-              kinds: [Pod]
-              namespaces: [dev, prod]
-      validate:
-        message: "CPU e memoria limits sao obrigatorios."
-        pattern:
-          spec:
-            containers:
-              - resources:
-                  limits:
-                    memory: "?*"
-                    cpu: "?*"
+  validationActions: [Warn, Audit]   # troque para [Deny] para bloquear
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [dev, prod]
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c,
+        has(c.resources) && has(c.resources.limits) &&
+        'cpu' in c.resources.limits && 'memory' in c.resources.limits)
+      message: "CPU e memoria limits sao obrigatorios."
